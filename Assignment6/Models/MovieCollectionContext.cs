@@ -8,5 +8,6 @@ namespace Assignment6.Models
             : base(options) { }
 
         public DbSet<Movie> Movies { get; set; }
+        public DbSet<Category> Categories { get; set; }
     }
 }

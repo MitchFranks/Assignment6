@@ -4,31 +4,31 @@ namespace Assignment6.Models
 {
     public class Movie
     {
+        [Key]
         public int MovieId { get; set; }
 
-        [Required]
-        public string Category { get; set; } = string.Empty;
+        // Joel DB uses CategoryId (FK), not Category text
+        public int? CategoryId { get; set; }
+        public Category? Category { get; set; }
 
         [Required]
         public string Title { get; set; } = string.Empty;
 
         [Required]
+        [Range(1888, 3000, ErrorMessage = "Year must be 1888 or later.")]
         public int Year { get; set; }
 
-        [Required]
-        public string Director { get; set; } = string.Empty;
+        public string? Director { get; set; }
+        public string? Rating { get; set; }
 
         [Required]
-        public string Rating { get; set; } = string.Empty; // G, PG, PG-13, R
+        public bool Edited { get; set; }
 
-        [Required]
-        public bool Edited { get; set; }  // yes/no
-
-        // NOT required
         public string? LentTo { get; set; }
 
-        // NOT required + limit 25 chars
-        [StringLength(25)]
+        [Required]
+        public bool CopiedToPlex { get; set; }
+
         public string? Notes { get; set; }
     }
 }
